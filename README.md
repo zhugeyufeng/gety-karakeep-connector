@@ -4,6 +4,14 @@
 
 ## 1. 安装（无需 Node.js 或 Deno）
 
+在 Gety 中打开「设置 → 连接器 → 从远程安装 → GitHub」，输入 `zhugeyufeng/gety-karakeep-connector`。审查网络权限后，填写 Karakeep 服务地址和 API Key。也可以通过 CLI 安装：
+
+```bash
+gety connector install --github zhugeyufeng/gety-karakeep-connector
+```
+
+### 从本地文件夹安装
+
 1. 解压 ZIP 到一个永久保留的目录，例如 `D:\GetyConnectors\gety-karakeep-connector`。确保此目录下直接存在 `manifest.json` 和 `dist/main.js`。
 2. 在 Karakeep 设置 → API Keys 创建一个 API Key，复制一次。不要将密钥写进源码或提交到 GitHub。
 3. 打开 Gety 0.8.0，进入 Settings → Connectors → Install from local folder（中文界面为设置 → 连接器 → 从本地文件夹安装）。选择上述目录，不是 zip 文件。
@@ -89,7 +97,9 @@ deno task runner -- --reset-state --polls 2 --interval 0
 
 ## 6. 后续更新及自发布
 
-修改源码后执行 deno task verify，再在 Gety 中 Restart；需要彻底重索引用 Rebuild index。发布 GitHub Release 需要 manifest.json 与 `karakeep-1.0.0.zip` 两项，运行 `deno task package` 在 release/ 生成官方格式的资产（ZIP 根目录含 manifest 与 entry）。本项目没有自动发布到 Github/NPM，也没有将 API Key 写入产物。package.json 默认 private=true，未经许可或确认不发布；若确实要公开发布，请先确认上游 SDK/样例许可、项目命名及 npm 包名并修改 private 与发布配置。Gety 官方的包格式可参考官方示例。
+修改源码后执行 `deno task verify`，再在 Gety 中 Restart。需要彻底重索引时使用 Rebuild index。
+
+发布新版本时，更新 `manifest.json` 和 `CHANGELOG.md`，运行 `deno task verify` 和 `deno task package`。提交后推送与 manifest 版本匹配的标签（如 `v0.1.0`），并在 GitHub Release 上传 `release/manifest.json` 和 `release/karakeep-<version>.zip`。ZIP 根目录包含 manifest 和构建入口。安装 GitHub Release 的用户需要删除已安装的连接器，再安装新版本。[Gety 发布指南](https://docs.gety.ai/zh-Hans/build-a-connector#发布连接器)
 
 ## 7. 官方资源与兼容性
 

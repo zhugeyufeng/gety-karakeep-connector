@@ -1,6 +1,6 @@
 {
 	"name": "gety-karakeep-connector",
-	"version": "1.0.0",
+	"version": "0.1.0",
 	"description": "Index Karakeep bookmarks, notes, lists and PDF text in Gety.",
 	"keywords": [
 		"gety",
@@ -17,7 +17,7 @@
 	"gety": {
 		"id": "karakeep",
 		"name": "Karakeep",
-		"version": "1.0.0",
+		"version": "0.1.0",
 		"min_gety_app_version": "0.7.0",
 		"capabilities": [
 			"data-source"

@@ -11,4 +11,4 @@
 - 最终 ZIP 解压到不含 node_modules 的隔离目录，再次运行官方 host runner 成功；首轮 2 upserts、第二轮 0 upserts；PDF 文本仍可检索。该运行使用 --no-remote --no-npm 的实际沙箱子进程。
 
 ## 验证边界
-不是实际 Gety 0.8.0 GUI、Server Edition 或用户 Karakeep 实例的端到端验收；无真实 URL/API Key。SDK 是官方最新公开 sample 中 vendored 0.7.0 合约，尚无独立 0.8.0 runtime 测试。PDF 解析测试使用含文字的单页 PDF；加密/扫描/特殊编码、复杂大 PDF、旧 API 和并发分页不保证完整提取。未公开发布 GitHub/NPM。具体限制详见 README。
+不是实际 Gety 0.8.0 GUI、Server Edition 或用户 Karakeep 实例的端到端验收；无真实 URL/API Key。SDK 是官方最新公开 sample 中 vendored 0.7.0 合约，尚无独立 0.8.0 runtime 测试。PDF 解析测试使用含文字的单页 PDF；加密/扫描/特殊编码、复杂大 PDF、旧 API 和并发分页不保证完整提取。具体限制详见 README。
