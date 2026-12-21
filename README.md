@@ -4,7 +4,13 @@
 
 ## 1. 安装（无需 Node.js 或 Deno）
 
-在 Gety 中打开「设置 → 连接器 → 从远程安装 → GitHub」，输入 `zhugeyufeng/gety-karakeep-connector`。审查网络权限后，填写 Karakeep 服务地址和 API Key。也可以通过 CLI 安装：
+在 Gety 中打开「设置 → 连接器 → 从远程安装 → npm」，输入 `gety-karakeep-connector`。审查网络权限后，填写 Karakeep 服务地址和 API Key。
+
+```bash
+gety connector install --npm gety-karakeep-connector
+```
+
+也可以在「从远程安装 → GitHub」中输入 `zhugeyufeng/gety-karakeep-connector`，或使用 CLI：
 
 ```bash
 gety connector install --github zhugeyufeng/gety-karakeep-connector
@@ -110,3 +116,7 @@ deno task runner -- --reset-state --polls 2 --interval 0
 - Karakeep 书签详情 URL 已核对官方 main 源码路由 apps/web/app/dashboard/preview/[bookmarkId]/page.tsx。
 
 实测官方 vendored runtime、manifest schema、构建及模拟 HTTP，不代表真实 Gety 0.8.0 桌面/Server 与你的 Karakeep 实例已经安装联调；旧版本 Karakeep 的 API 字段/列表/附件端点可能不一致。
+
+## 许可证
+
+项目原创内容采用 [MITNC-1.0](LICENSE)。第三方组件的出处和许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 及 `licenses/`。

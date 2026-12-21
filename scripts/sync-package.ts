@@ -39,6 +39,8 @@ if (import.meta.main) {
 		`${manifest.entry}.map`,
 		...(manifest.icon ? [manifest.icon] : []),
 		'CHANGELOG.md',
+		'THIRD_PARTY_NOTICES.md',
+		'licenses/',
 	].map((path) => path.replace(/^\.\//, ''));
 	pkg.files = files;
 	pkg.gety = manifest;

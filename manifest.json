@@ -1,12 +1,13 @@
 {
 	"id": "karakeep",
 	"name": "Karakeep",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"min_gety_app_version": "0.7.0",
 	"capabilities": [
 		"data-source"
 	],
 	"entry": "dist/main.js",
+	"icon": "assets/karakeep.png",
 	"description": "Index Karakeep bookmarks, notes, lists and PDF text in Gety.",
 	"author": {
 		"name": "Community connector"

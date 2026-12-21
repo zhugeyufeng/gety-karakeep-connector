@@ -1,7 +1,9 @@
 {
 	"name": "gety-karakeep-connector",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Index Karakeep bookmarks, notes, lists and PDF text in Gety.",
+	"homepage": "https://github.com/zhugeyufeng/gety-karakeep-connector#readme",
+	"license": "SEE LICENSE IN LICENSE",
 	"keywords": [
 		"gety",
 		"gety-connector"
@@ -9,7 +11,10 @@
 	"files": [
 		"dist/main.js",
 		"dist/main.js.map",
-		"CHANGELOG.md"
+		"assets/karakeep.png",
+		"CHANGELOG.md",
+		"THIRD_PARTY_NOTICES.md",
+		"licenses/"
 	],
 	"scripts": {
 		"prepublishOnly": "deno task sync:check"
@@ -17,12 +22,13 @@
 	"gety": {
 		"id": "karakeep",
 		"name": "Karakeep",
-		"version": "0.1.0",
+		"version": "0.1.1",
 		"min_gety_app_version": "0.7.0",
 		"capabilities": [
 			"data-source"
 		],
 		"entry": "dist/main.js",
+		"icon": "assets/karakeep.png",
 		"description": "Index Karakeep bookmarks, notes, lists and PDF text in Gety.",
 		"author": {
 			"name": "Community connector"
@@ -106,7 +112,6 @@
 			]
 		}
 	},
-	"private": true,
 	"type": "module",
 	"devDependencies": {
 		"@types/html-to-text": "9.0.4",
