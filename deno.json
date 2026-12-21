@@ -1,0 +1,46 @@
+{
+	"imports": {
+		"@gety-ai/connector-sdk": "./vendor/gety-deno/sdk/src/mod.ts",
+		"unpdf/pdfjs": "./node_modules/unpdf/dist/pdfjs.mjs",
+		"html-to-text": "./node_modules/html-to-text/lib/html-to-text.mjs"
+	},
+	"nodeModulesDir": "manual",
+	"tasks": {
+		"generate": "deno run --no-config -A scripts/generate-manifest-config.ts",
+		"sync": "deno run --no-config -RW scripts/sync-package.ts",
+		"sync:check": "deno run --no-config -R scripts/sync-package.ts --check",
+		"build": "deno task generate && node scripts/build.mjs",
+		"check": "deno task generate && deno check src/index.ts src/index.test.ts",
+		"test": "deno test --allow-read --allow-write --allow-run src dev",
+		"runner": "deno task build && deno run -A --env-file=.env dev/runner.ts",
+		"sync-sdk:check": "deno run --no-config -R scripts/sync-sdk.ts --check",
+		"verify": "deno task sync && deno task sync-sdk:check && deno task check && deno task test && deno task build && deno task sync:check && node scripts/validate-manifest.mjs",
+		"package": "python3 scripts/package.py"
+	},
+	"fmt": {
+		"useTabs": true,
+		"indentWidth": 2,
+		"singleQuote": true,
+		"lineWidth": 80,
+		"exclude": [
+			"dist/",
+			"release/",
+			"vendor/gety-deno/"
+		]
+	},
+	"lint": {
+		"include": [
+			"src/",
+			"scripts/",
+			"dev/"
+		],
+		"exclude": [
+			"dist/"
+		],
+		"rules": {
+			"tags": [
+				"recommended"
+			]
+		}
+	}
+}

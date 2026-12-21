@@ -1,0 +1,92 @@
+{
+	"id": "karakeep",
+	"name": "Karakeep",
+	"version": "1.0.0",
+	"min_gety_app_version": "0.7.0",
+	"capabilities": [
+		"data-source"
+	],
+	"entry": "dist/main.js",
+	"description": "Index Karakeep bookmarks, notes, lists and PDF text in Gety.",
+	"author": {
+		"name": "Community connector"
+	},
+	"schedule": {
+		"strategy": "interval",
+		"interval_seconds": 900
+	},
+	"permissions": {
+		"net": [
+			{
+				"config_field": "server_url"
+			}
+		]
+	},
+	"doc_link": {
+		"kind": "url",
+		"field": "url"
+	},
+	"config": {
+		"fields": [
+			{
+				"id": "server_url",
+				"title": "Karakeep Server URL",
+				"type": "text",
+				"required": true,
+				"placeholder": "https://karakeep.example.com"
+			},
+			{
+				"id": "api_key",
+				"title": "API Key",
+				"type": "password",
+				"required": true
+			},
+			{
+				"id": "page_size",
+				"title": "每页书签数 / Page size",
+				"type": "number",
+				"default_value": 100
+			},
+			{
+				"id": "sync_lists",
+				"title": "同步收藏列表 / Sync lists",
+				"type": "checkbox",
+				"default_value": true
+			},
+			{
+				"id": "sync_pdfs",
+				"title": "同步 PDF 正文 / Sync PDF text",
+				"type": "checkbox",
+				"default_value": true
+			},
+			{
+				"id": "max_pdf_mb",
+				"title": "PDF 大小上限 (MiB)",
+				"type": "number",
+				"default_value": 30
+			},
+			{
+				"id": "max_pdf_pages",
+				"title": "PDF 页数上限",
+				"type": "number",
+				"default_value": 300
+			},
+			{
+				"id": "link_target",
+				"title": "搜索结果打开 / Open result",
+				"type": "dropdown",
+				"default_value": "karakeep",
+				"options": [
+					{
+						"value": "karakeep",
+						"label": "Karakeep 书签"
+					},
+					{
+						"value": "original",
+						"label": "原始网页（如有）"
+					}
+				]
+			}
+		]
+	}
+}
